@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanskar Tuition Classes — Smart Learning Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root {
+    --ink: #0f0e17; --paper: #fffffe; --cream: #f8f4ef;
+    --accent: #e8632a; --accent2: #2563eb; --muted: #6b7280;
+    --border: #e5e0d8; --card: #ffffff; --success: #10b981; --danger: #ef4444;
+    --shadow: 0 4px 24px rgba(15,14,23,0.08); --shadow-lg: 0 12px 48px rgba(15,14,23,0.14);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); min-height: 100vh; overflow-x: hidden; }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+    background: rgba(255,255,254,0.9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .nav-logo span { color: var(--accent); }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+
+  .btn { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.875rem; padding: 8px 20px; border-radius: 8px; cursor: pointer; border: none; transition: all 0.18s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-ghost { background: transparent; color: var(--muted); }
+  .btn-ghost:hover { color: var(--ink); background: var(--cream); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(232,99,42,0.3); }
+  .btn-primary:hover { background: #d4521e; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .btn-outline:hover { background: var(--accent); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover { background: #dc2626; }
+  .btn-sm { padding: 5px 12px; font-size: 0.78rem; border-radius: 6px; }
+  .btn-del { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+  .btn-del:hover { background: var(--danger); color: #fff; }
+
+  .page { display: none; min-height: 100vh; padding-top: 64px; }
+  .page.active { display: block; }
+
+  /* HOME */
+  .hero { padding: 80px 2rem 60px; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .hero-text h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+  .hero-text h1 em { color: var(--accent); font-style: normal; }
+  .hero-text p { font-size: 1.05rem; color: var(--muted); line-height: 1.7; margin-bottom: 32px; max-width: 440px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-visual { display: flex; flex-direction: column; gap: 16px; }
+  .feature-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 16px; transition: transform 0.2s ease; animation: slideUp 0.6s ease both; }
+  .feature-card:hover { transform: translateX(6px); }
+  .feature-card:nth-child(2) { animation-delay: 0.1s; margin-left: 24px; }
+  .feature-card:nth-child(3) { animation-delay: 0.2s; }
+  @keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .fc-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+  .fc-icon.orange{background:#fff3ee;} .fc-icon.blue{background:#eff6ff;} .fc-icon.green{background:#ecfdf5;}
+  .fc-text h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 2px; }
+  .fc-text p { font-size: 0.8rem; color: var(--muted); }
+  .stats-bar { background: var(--ink); padding: 32px 2rem; display: flex; justify-content: center; gap: 64px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 2px; }
+  .classes-section { padding: 60px 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; }
+  .section-header h2 { font-size: 2rem; font-weight: 800; }
+  .section-header span { color: var(--accent); font-size: 2rem; font-weight: 800; }
+  .classes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .class-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:28px; box-shadow:var(--shadow); transition:all 0.22s ease; cursor:pointer; position:relative; overflow:hidden; }
+  .class-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:var(--accent); }
+  .class-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .class-tag { display:inline-block; padding:4px 12px; border-radius:100px; font-size:0.72rem; font-weight:600; margin-bottom:14px; letter-spacing:0.05em; text-transform:uppercase; background:#fff3ee; color:var(--accent); }
+  .class-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+  .class-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .class-meta { display:flex; gap:16px; margin-top:16px; padding-top:16px; border-top:1px solid var(--border); }
+  .class-meta span { font-size: 0.78rem; color: var(--muted); }
+
+  /* LOGIN */
+  .login-wrap { min-height: calc(100vh - 64px); display: flex; align-items: center; justify-content: center; padding: 2rem; }
+  .login-card { background:var(--card); border:1px solid var(--border); border-radius:24px; padding:48px; width:100%; max-width:440px; box-shadow:var(--shadow-lg); animation:fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+  .login-badge { display:inline-block; background:#fff3ee; color:var(--accent); font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:5px 12px; border-radius:100px; margin-bottom:20px; }
+  .login-card h2 { font-size: 2rem; font-weight: 800; margin-bottom: 6px; }
+  .login-card .sub { color:var(--muted); font-size:0.9rem; margin-bottom:32px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display:block; font-size:0.82rem; font-weight:600; margin-bottom:6px; color:var(--ink); }
+  .form-group input,.form-group select,.form-group textarea { width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:10px; font-family:'DM Sans',sans-serif; font-size:0.95rem; background:var(--cream); color:var(--ink); transition:border-color 0.18s ease,box-shadow 0.18s ease; outline:none; }
+  .form-group textarea { resize:vertical; min-height:80px; }
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(232,99,42,0.12); background:#fff; }
+  .login-btn { width:100%; padding:14px; background:var(--ink); color:#fff; border:none; border-radius:10px; font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; cursor:pointer; transition:all 0.18s ease; margin-top:4px; }
+  .login-btn:hover { background:#2d2c3a; transform:translateY(-1px); }
+  .login-btn:disabled { opacity:0.7; cursor:not-allowed; transform:none; }
+  .login-btn.loading { background:#2d2c3a; letter-spacing:0.05em; }
+  .error-msg { background:#fef2f2; border:1px solid #fecaca; color:#dc2626; border-radius:8px; padding:10px 14px; font-size:0.85rem; margin-bottom:16px; display:none; }
+  .demo-hint { background:var(--cream); border-radius:12px; padding:16px; margin-top:24px; font-size:0.8rem; color:var(--muted); }
+  .demo-hint strong { color:var(--ink); display:block; margin-bottom:6px; }
+  .demo-hint code { background:#fff; border:1px solid var(--border); padding:2px 6px; border-radius:4px; font-size:0.78rem; color:var(--accent); font-weight:600; }
+  .role-switch { display:flex; gap:8px; margin-bottom:24px; background:var(--cream); border-radius:10px; padding:4px; }
+  .role-btn { flex:1; padding:8px 12px; border:none; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:0.82rem; font-weight:500; cursor:pointer; background:transparent; color:var(--muted); transition:all 0.18s ease; }
+  .role-btn.active { background:#fff; color:var(--ink); font-weight:600; box-shadow:var(--shadow); }
+
+  /* DASHBOARD */
+  .dash-layout { max-width:1100px; margin:0 auto; padding:32px 2rem; }
+  .dash-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:36px; flex-wrap:wrap; gap:16px; }
+  .dash-greeting h2 { font-size:1.8rem; font-weight:800; }
+  .dash-greeting p { color:var(--muted); font-size:0.9rem; margin-top:2px; }
+  .dash-actions { display:flex; gap:10px; align-items:center; }
+  .class-badge-large { display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:#fff; padding:8px 18px; border-radius:100px; font-size:0.82rem; font-weight:600; }
+  .class-badge-large .dot { width:8px; height:8px; border-radius:50%; background:var(--accent); }
+  .dash-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; margin-bottom:36px; }
+  .dash-stat-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:var(--shadow); }
+  .dash-stat-card .ds-val { font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800; color:var(--accent); }
+  .dash-stat-card .ds-label { font-size:0.78rem; color:var(--muted); margin-top:2px; }
+  .lectures-title { font-size:1.3rem; font-weight:800; margin-bottom:20px; }
+  .lectures-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px; }
+  .lecture-card { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; box-shadow:var(--shadow); transition:all 0.22s ease; }
+  .lecture-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+  .video-thumb { position:relative; padding-bottom:56.25%; background:#0f0e17; overflow:hidden; }
+  .video-thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .video-overlay { position:absolute; inset:0; background:linear-gradient(to bottom,transparent 40%,rgba(15,14,23,0.7) 100%); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background 0.2s; }
+  .video-overlay:hover { background:linear-gradient(to bottom,transparent 20%,rgba(15,14,23,0.5) 100%); }
+  .play-btn { width:56px; height:56px; border-radius:50%; background:rgba(255,255,255,0.95); display:flex; align-items:center; justify-content:center; font-size:1.4rem; transition:transform 0.18s; box-shadow:0 4px 20px rgba(0,0,0,0.3); }
+  .video-overlay:hover .play-btn { transform:scale(1.1); }
+  .lec-num { position:absolute; top:12px; left:12px; background:var(--accent); color:#fff; font-family:'Syne',sans-serif; font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:6px; }
+  .lec-body { padding:18px 20px; }
+  .lec-body h4 { font-size:1rem; font-weight:700; margin-bottom:6px; line-height:1.35; }
+  .lec-body p { font-size:0.82rem; color:var(--muted); line-height:1.6; margin-bottom:14px; }
+  .lec-watch { display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:600; color:var(--accent2); cursor:pointer; background:none; border:none; padding:0; font-family:'DM Sans',sans-serif; }
+  .lec-watch:hover { text-decoration:underline; }
+
+  /* MODALS */
+  .modal-overlay { display:none; position:fixed; inset:0; z-index:500; background:rgba(15,14,23,0.75); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:1rem; }
+  .modal-overlay.open { display:flex; }
+  .modal-box { background:var(--card); border-radius:24px; width:100%; max-width:860px; max-height:90vh; overflow-y:auto; padding:32px; box-shadow:var(--shadow-lg); animation:fadeIn 0.3s ease; }
+  .modal-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:20px; gap:16px; }
+  .modal-header h3 { font-size:1.3rem; font-weight:800; line-height:1.3; }
+  .modal-close { background:var(--cream); border:1px solid var(--border); width:36px; height:36px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; transition:background 0.15s; }
+  .modal-close:hover { background:#fef2f2; }
+  .modal-video { position:relative; padding-bottom:56.25%; border-radius:14px; overflow:hidden; background:#000; }
+  .modal-video iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+
+  .confirm-overlay { display:none; position:fixed; inset:0; z-index:600; background:rgba(15,14,23,0.6); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:1rem; }
+  .confirm-overlay.open { display:flex; }
+  .confirm-box { background:var(--card); border-radius:20px; padding:32px; max-width:400px; width:100%; box-shadow:var(--shadow-lg); animation:fadeIn 0.2s ease; text-align:center; }
+  .confirm-box .ci { font-size:2.5rem; margin-bottom:12px; }
+  .confirm-box h3 { font-size:1.2rem; font-weight:800; margin-bottom:8px; }
+  .confirm-box p { color:var(--muted); font-size:0.88rem; margin-bottom:24px; }
+  .confirm-actions { display:flex; gap:10px; justify-content:center; }
+
+  /* ADMIN */
+  .admin-tabs { display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap; }
+  .admin-tab { padding:8px 18px; border-radius:8px; cursor:pointer; background:var(--cream); border:1.5px solid var(--border); font-family:'DM Sans',sans-serif; font-size:0.83rem; font-weight:500; color:var(--muted); transition:all 0.18s ease; }
+  .admin-tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .admin-tab-content { display:none; }
+  .admin-tab-content.active { display:block; }
+  .admin-table { width:100%; border-collapse:collapse; background:var(--card); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); }
+  .admin-table th { background:var(--ink); color:#fff; padding:14px 16px; font-family:'Syne',sans-serif; font-size:0.8rem; font-weight:700; text-align:left; letter-spacing:0.03em; }
+  .admin-table td { padding:12px 16px; border-bottom:1px solid var(--border); font-size:0.85rem; vertical-align:middle; }
+  .admin-table tr:last-child td { border-bottom:none; }
+  .admin-table tr:hover td { background:var(--cream); }
+  .badge { display:inline-block; padding:3px 10px; border-radius:6px; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; }
+  .badge-orange { background:#fff3ee; color:var(--accent); }
+  .badge-blue { background:#eff6ff; color:var(--accent2); }
+  .badge-green { background:#ecfdf5; color:var(--success); }
+  .badge-purple { background:#f5f3ff; color:#7c3aed; }
+  .badge-pink { background:#fdf2f8; color:#db2777; }
+  .add-form { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; margin-bottom:24px; box-shadow:var(--shadow); }
+  .add-form h4 { font-size:1rem; font-weight:700; margin-bottom:18px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+  .add-form .form-group { margin-bottom:0; }
+
+  /* ADMIN FILTER BAR */
+  .filter-bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:16px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 18px; box-shadow:var(--shadow); }
+  .filter-bar input[type=text] { flex:1; min-width:160px; padding:8px 14px; border:1.5px solid var(--border); border-radius:8px; font-family:'DM Sans',sans-serif; font-size:0.85rem; background:var(--cream); color:var(--ink); outline:none; transition:border-color 0.18s; }
+  .filter-bar input[type=text]:focus { border-color:var(--accent); background:#fff; }
+  .filter-bar select { padding:8px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:'DM Sans',sans-serif; font-size:0.85rem; background:var(--cream); color:var(--ink); outline:none; cursor:pointer; transition:border-color 0.18s; }
+  .filter-bar select:focus { border-color:var(--accent); }
+  .filter-bar .filter-label { font-size:0.75rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; white-space:nowrap; }
+  .filter-count { font-size:0.78rem; color:var(--muted); margin-left:auto; white-space:nowrap; }
+  .btn-reset { padding:7px 14px; font-size:0.78rem; border-radius:7px; background:var(--cream); border:1.5px solid var(--border); color:var(--muted); cursor:pointer; font-family:'DM Sans',sans-serif; font-weight:600; transition:all 0.15s; white-space:nowrap; }
+  .btn-reset:hover { border-color:var(--accent); color:var(--accent); }
+
+  .settings-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; box-shadow:var(--shadow); margin-bottom:20px; }
+  .settings-card h4 { font-size:1rem; font-weight:700; margin-bottom:4px; }
+  .settings-sub { font-size:0.82rem; color:var(--muted); margin-bottom:20px; }
+  .divider { border:none; border-top:1px solid var(--border); margin:20px 0; }
+  .current-creds { background:var(--cream); border-radius:10px; padding:12px 16px; font-size:0.82rem; color:var(--muted); margin-bottom:16px; }
+  .current-creds strong { color:var(--ink); }
+
+  /* SUBJECT FILTER TABS */
+  .subject-filter-wrap { margin-bottom: 24px; }
+  .subject-filter-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+  .subject-filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .subj-tab { padding: 7px 18px; border-radius: 100px; cursor: pointer; background: var(--card); border: 1.5px solid var(--border); font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--muted); transition: all 0.18s ease; }
+  .subj-tab:hover { border-color: var(--accent); color: var(--accent); background: #fff3ee; }
+  .subj-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 2px 8px rgba(232,99,42,0.25); }
+
+  /* LOADING SCREEN */
+  #appLoader { position:fixed; inset:0; z-index:9999; background:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; }
+  .loader-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.6rem; color:var(--ink); }
+  .loader-logo span { color:var(--accent); }
+  .loader-spinner { width:36px; height:36px; border:3px solid var(--border); border-top-color:var(--accent); border-radius:50%; animation:spin 0.7s linear infinite; }
+  .loader-text { font-size:0.82rem; color:var(--muted); }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  .success-toast { position:fixed; bottom:24px; right:24px; z-index:999; background:var(--success); color:#fff; padding:14px 20px; border-radius:12px; font-size:0.88rem; font-weight:500; box-shadow:0 4px 20px rgba(16,185,129,0.4); transform:translateY(80px); transition:transform 0.3s ease; display:flex; align-items:center; gap:8px; }
+  .success-toast.show { transform:translateY(0); }
+
+  footer { background:var(--ink); color:rgba(255,255,255,0.5); padding:24px 2rem; text-align:center; font-size:0.8rem; }
+  footer strong { color:rgba(255,255,255,0.8); }
+
+  /* ── TABLET (≤1024px) ── */
+  @media(max-width:1024px){
+    .hero { gap:32px; }
+    .lectures-grid { grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); }
+    .dash-layout { padding:28px 1.5rem; }
+    .filter-bar { gap:8px; }
+  }
+
+  /* ── MOBILE LANDSCAPE / SMALL TABLET (≤768px) ── */
+  @media(max-width:768px){
+    /* Nav */
+    nav { padding:0 1rem; }
+    .nav-logo { font-size:1.1rem; }
+    .btn { font-size:0.8rem; padding:7px 14px; }
+
+    /* Hero */
+    .hero { grid-template-columns:1fr; padding:36px 1rem 28px; gap:24px; }
+    .hero-visual { display:none; }
+    .hero-text h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); }
+    .hero-text p { font-size:0.95rem; }
+    .stats-bar { gap:28px; padding:24px 1rem; }
+
+    /* Classes */
+    .classes-section { padding:36px 1rem; }
+    .classes-grid { grid-template-columns:1fr; }
+    .section-header h2,.section-header span { font-size:1.6rem; }
+
+    /* Login */
+    .login-card { padding:28px 20px; border-radius:16px; }
+    .login-card h2 { font-size:1.6rem; }
+
+    /* Dashboard */
+    .dash-layout { padding:20px 1rem; }
+    .dash-header { flex-direction:column; align-items:flex-start; gap:12px; }
+    .dash-greeting h2 { font-size:1.4rem; }
+    .dash-actions { width:100%; justify-content:space-between; }
+    .class-badge-large { font-size:0.75rem; padding:7px 14px; }
+    .dash-stats { grid-template-columns: repeat(3,1fr); gap:10px; }
+    .dash-stat-card { padding:14px; }
+    .dash-stat-card .ds-val { font-size:1.4rem; }
+
+    /* Subject tabs */
+    .subject-filter-tabs { gap:6px; }
+    .subj-tab { padding:6px 14px; font-size:0.78rem; }
+
+    /* Lecture cards */
+    .lectures-grid { grid-template-columns:1fr; gap:14px; }
+    .lectures-title { font-size:1.1rem; }
+
+    /* Forms */
+    .form-row { grid-template-columns:1fr; gap:12px; }
+    .add-form { padding:20px; }
+
+    /* Admin tabs — scrollable row */
+    .admin-tabs { display:flex; flex-wrap:nowrap; overflow-x:auto; gap:6px; padding-bottom:4px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+    .admin-tabs::-webkit-scrollbar { display:none; }
+    .admin-tab { padding:7px 14px; font-size:0.78rem; white-space:nowrap; flex-shrink:0; }
+
+    /* Admin table — horizontal scroll */
+    .admin-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:16px; }
+    .admin-table { min-width:560px; font-size:0.78rem; }
+    .admin-table td,.admin-table th { padding:10px 10px; }
+
+    /* Filter bar */
+    .filter-bar { flex-direction:column; align-items:stretch; gap:8px; padding:12px; }
+    .filter-bar input[type=text],.filter-bar select { width:100%; min-width:unset; }
+    .filter-bar .filter-label { display:none; }
+    .filter-count { margin-left:0; }
+    .btn-reset { width:100%; text-align:center; }
+
+    /* Settings */
+    .settings-card { padding:20px; }
+  }
+
+  /* ── SMALL MOBILE (≤480px) ── */
+  @media(max-width:480px){
+    nav { height:56px; padding:0 0.75rem; }
+    .nav-logo { font-size:1rem; gap:5px; }
+    .page { padding-top:56px; }
+    .btn { padding:6px 12px; font-size:0.75rem; }
+
+    .hero { padding:28px 0.75rem 20px; }
+    .hero-text h1 { font-size: clamp(1.6rem, 7vw, 2.2rem); margin-bottom:14px; }
+    .hero-text p { font-size:0.88rem; margin-bottom:22px; }
+    .hero-cta { flex-direction:column; gap:10px; }
+    .hero-cta .btn { width:100%; justify-content:center; padding:12px; font-size:0.9rem; }
+
+    .classes-section { padding:28px 0.75rem; }
+    .class-card { padding:20px; border-radius:14px; }
+
+    .login-wrap { padding:1rem 0.75rem; align-items:flex-start; padding-top:1.5rem; }
+    .login-card { padding:24px 16px; border-radius:14px; }
+    .login-card h2 { font-size:1.4rem; }
+    .login-btn { padding:13px; font-size:0.95rem; }
+    .role-btn { font-size:0.76rem; padding:7px 8px; }
+
+    .dash-layout { padding:16px 0.75rem; }
+    .dash-stats { grid-template-columns: repeat(2,1fr); }
+    .dash-stat-card .ds-val { font-size:1.2rem; }
+    .dash-greeting h2 { font-size:1.25rem; }
+
+    .subject-filter-wrap { margin-bottom:16px; }
+    .subj-tab { padding:5px 12px; font-size:0.74rem; }
+
+    .lec-body { padding:14px 16px; }
+    .lec-body h4 { font-size:0.9rem; }
+
+    .admin-tabs { gap:4px; }
+    .admin-tab { padding:6px 11px; font-size:0.74rem; }
+
+    .add-form { padding:16px; border-radius:12px; }
+    .add-form h4 { font-size:0.92rem; }
+
+    .confirm-box { padding:24px 18px; }
+    .success-toast { bottom:16px; right:16px; left:16px; font-size:0.82rem; padding:12px 16px; }
+
+    footer { padding:18px 1rem; font-size:0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="appLoader">
+  <div class="loader-logo">📚 Sanskar<span>Tuition</span></div>
+  <div class="loader-spinner"></div>
+  <div class="loader-text">Connecting to database…</div>
+</div>
+
+<nav>
+  <div class="nav-logo">📚 Sanskar<span>Tuition Classes</span></div>
+  <div class="nav-actions" id="navActions">
+    <button class="btn btn-ghost" onclick="showPage('home')">Home</button>
+    <button class="btn btn-primary" onclick="showPage('login')">Student Login</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Learn Smarter,<br>Grow <em>Faster.</em></h1>
+      <p>Sanskar Tuition Classes is your all-in-one learning platform. Access personalized video lectures, track progress, and excel in every subject — anytime, anywhere.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="showPage('login')" style="padding:12px 28px;font-size:0.95rem;">Get Started →</button>
+        <button class="btn btn-outline" onclick="document.getElementById('classes-sec').scrollIntoView({behavior:'smooth'})" style="padding:12px 28px;font-size:0.95rem;">View Classes</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="feature-card"><div class="fc-icon orange">🎬</div><div class="fc-text"><h4>Video Lectures</h4><p>HD quality, streamed from YouTube</p></div></div>
+      <div class="feature-card"><div class="fc-icon blue">🔒</div><div class="fc-text"><h4>Private Access</h4><p>Students see only their class content</p></div></div>
+      
+    </div>
+  </div>
+
+  <div class="classes-section" id="classes-sec">
+    <div class="section-header"><h2>Our</h2><span>Classes</span></div>
+    <div class="classes-grid" id="homeClassesGrid"></div>
+  </div>
+  <footer><strong>Sanskar Tuition CLasses </strong> — Smart Learning Platform · Built for students who aim higher.</footer>
+</div>
+
+<!-- LOGIN -->
+<div class="page" id="page-login">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-badge">Secure Portal</div>
+      <h2>Welcome Back 👋</h2>
+      <p class="sub">Sign in to access your personalized learning dashboard.</p>
+      <div class="role-switch">
+        <button class="role-btn active" id="roleStudent" onclick="switchRole('student')">🎓 Student</button>
+        <button class="role-btn" id="roleAdmin" onclick="switchRole('admin')">⚙️ Admin</button>
+      </div>
+      <div id="loginError" class="error-msg">❌ Invalid username or password.</div>
+      <div class="form-group"><label>Username</label><input type="text" id="loginUser" placeholder="Enter your username" /></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()" /></div>
+      <button class="login-btn" onclick="doLogin()">Sign In →</button>
+
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="page" id="page-dashboard">
+  <div class="dash-layout">
+    <div class="dash-header">
+      <div class="dash-greeting"><h2 id="dashGreet">Hello!</h2><p id="dashSub"></p></div>
+      <div class="dash-actions">
+        <div class="class-badge-large"><div class="dot"></div><span id="dashClass">Class</span></div>
+        <button class="btn btn-danger" onclick="doLogout()">Logout</button>
+      </div>
+    </div>
+    <div class="dash-stats" id="dashStats"></div>
+    <div class="subject-filter-wrap">
+      <div class="subject-filter-label">📚 Filter by Subject</div>
+      <div class="subject-filter-tabs" id="subjectTabs"></div>
+    </div>
+    <div class="lectures-title" id="lecturesTitle">📖 All Lectures</div>
+    <div class="lectures-grid" id="lecturesGrid"></div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="page" id="page-admin">
+  <div class="dash-layout">
+    <div class="dash-header">
+      <div class="dash-greeting"><h2>Admin Panel ⚙️</h2><p>Manage students, classes, videos and settings.</p></div>
+      <div class="dash-actions">
+        <div class="class-badge-large"><div class="dot"></div><span>Administrator</span></div>
+        <button class="btn btn-danger" onclick="doLogout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTab(event,'students')">👥 Students</button>
+      <button class="admin-tab" onclick="switchTab(event,'videos')">🎬 Videos</button>
+      <button class="admin-tab" onclick="switchTab(event,'classes')">🏫 Classes</button>
+      <button class="admin-tab" onclick="switchTab(event,'add-student')">➕ Add Student</button>
+      <button class="admin-tab" onclick="switchTab(event,'add-video')">📹 Add Video</button>
+      <button class="admin-tab" onclick="switchTab(event,'settings')">🔐 Settings</button>
+    </div>
+
+    <!-- Students -->
+    <div class="admin-tab-content active" id="tab-students">
+      <div class="filter-bar">
+        <span class="filter-label">🔍 Search</span>
+        <input type="text" id="stuSearch" placeholder="Search by name or username…" oninput="renderStudents()">
+        <span class="filter-label">Class</span>
+        <select id="stuClassFilter" onchange="renderStudents()">
+          <option value="">All Classes</option>
+        </select>
+        <button class="btn-reset" onclick="resetStuFilter()">✕ Reset</button>
+        <span class="filter-count" id="stuCount"></span>
+      </div>
+      <div class="admin-table-wrap"><table class="admin-table">
+        <thead><tr><th>Username</th><th>Name</th><th>Class</th><th>Password</th><th>Action</th></tr></thead>
+        <tbody id="studentsBody"></tbody>
+      </table></div>
+    </div>
+
+    <!-- Videos -->
+    <div class="admin-tab-content" id="tab-videos">
+      <div class="filter-bar">
+        <span class="filter-label">🔍 Search</span>
+        <input type="text" id="vidSearch" placeholder="Search by title or description…" oninput="renderVideos()">
+        <span class="filter-label">Class</span>
+        <select id="vidClassFilter" onchange="renderVideos()">
+          <option value="">All Classes</option>
+        </select>
+        <span class="filter-label">Subject</span>
+        <select id="vidSubjectFilter" onchange="renderVideos()">
+          <option value="">All Subjects</option>
+        </select>
+        <button class="btn-reset" onclick="resetVidFilter()">✕ Reset</button>
+        <span class="filter-count" id="vidCount"></span>
+      </div>
+      <div class="admin-table-wrap"><table class="admin-table">
+        <thead><tr><th>#</th><th>Title</th><th>Class</th><th>Subject</th><th>Description</th><th>Action</th></tr></thead>
+        <tbody id="videosBody"></tbody>
+      </table></div>
+    </div>
+
+    <!-- Classes -->
+    <div class="admin-tab-content" id="tab-classes">
+      <div class="add-form">
+        <h4>🏫 Add New Class</h4>
+        <div class="form-row">
+          <div class="form-group"><label>Class ID <small style="color:var(--muted)">(no spaces, lowercase)</small></label><input type="text" id="newClassId" placeholder="e.g. class12science" /></div>
+          <div class="form-group"><label>Display Name</label><input type="text" id="newClassName" placeholder="e.g. Class 12 Science" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Description</label><input type="text" id="newClassDesc" placeholder="Brief description" /></div>
+          <div class="form-group"><label>Badge Color</label>
+            <select id="newClassColor">
+              <option value="badge-orange">🟠 Orange</option>
+              <option value="badge-blue">🔵 Blue</option>
+              <option value="badge-green">🟢 Green</option>
+              <option value="badge-purple">🟣 Purple</option>
+              <option value="badge-pink">🩷 Pink</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:8px;" onclick="addClass()">Add Class</button>
+      </div>
+      <div class="filter-bar">
+        <span class="filter-label">🔍 Search</span>
+        <input type="text" id="clsSearch" placeholder="Search by name or description…" oninput="renderClasses()">
+        <button class="btn-reset" onclick="resetClsFilter()">✕ Reset</button>
+        <span class="filter-count" id="clsCount"></span>
+      </div>
+      <div class="admin-table-wrap"><table class="admin-table">
+        <thead><tr><th>Class ID</th><th>Display Name</th><th>Description</th><th>Students</th><th>Videos</th><th>Action</th></tr></thead>
+        <tbody id="classesBody"></tbody>
+      </table></div>
+    </div>
+
+    <!-- Add Student -->
+    <div class="admin-tab-content" id="tab-add-student">
+      <div class="add-form">
+        <h4>➕ Add New Student</h4>
+        <div class="form-row">
+          <div class="form-group"><label>Username</label><input type="text" id="newUser" placeholder="e.g. student4" /></div>
+          <div class="form-group"><label>Full Name</label><input type="text" id="newName" placeholder="e.g. Priya Sharma" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Password</label><input type="password" id="newPass" placeholder="Set password" /></div>
+          <div class="form-group"><label>Assign Class</label><select id="newClass"></select></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:8px;" onclick="addStudent()">Add Student</button>
+      </div>
+    </div>
+
+    <!-- Add Video -->
+    <div class="admin-tab-content" id="tab-add-video">
+      <div class="add-form">
+        <h4>📹 Add Video Lecture</h4>
+        <div class="form-row">
+          <div class="form-group"><label>Lecture Title</label><input type="text" id="newVidTitle" placeholder="e.g. Quadratic Equations — Part 1" /></div>
+          <div class="form-group"><label>Class</label><select id="newVidClass"></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Subject</label><input type="text" id="newVidSubject" placeholder="e.g. Maths, Science, English" /></div>
+          <div class="form-group"><label>YouTube Video ID or URL</label><input type="text" id="newVidUrl" placeholder="e.g. dQw4w9WgXcQ or https://youtu.be/..." /></div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;"><label>Description</label><textarea id="newVidDesc" placeholder="Brief description of lecture content..."></textarea></div>
+        <button class="btn btn-primary" onclick="addVideo()">Add Lecture</button>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="admin-tab-content" id="tab-settings">
+      <div class="settings-card">
+        <h4>🔐 Change Admin Credentials</h4>
+        <p class="settings-sub">Update your admin username and/or password. You will be logged out after saving to re-authenticate.</p>
+        <div class="current-creds" id="currentCreds"></div>
+        <hr class="divider">
+        <div class="form-row">
+          <div class="form-group"><label>New Username <small style="color:var(--muted)">(leave blank to keep)</small></label><input type="text" id="newAdminUser" placeholder="New username" /></div>
+          <div class="form-group"><label>Current Password <small style="color:var(--danger)">*required</small></label><input type="password" id="curAdminPass" placeholder="Your current password" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>New Password <small style="color:var(--muted)">(leave blank to keep)</small></label><input type="password" id="newAdminPass" placeholder="New password" /></div>
+          <div class="form-group"><label>Confirm New Password</label><input type="password" id="confirmAdminPass" placeholder="Re-enter new password" /></div>
+        </div>
+        <div id="settingsError" class="error-msg" style="margin-top:8px;"></div>
+        <button class="btn btn-primary" style="margin-top:16px;" onclick="saveCredentials()">💾 Save Credentials</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><h3 id="modalTitle"></h3><p id="modalDesc" style="color:var(--muted);font-size:0.85rem;margin-top:4px;"></p></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-video"><iframe id="modalIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="confirm-overlay" id="confirmModal">
+  <div class="confirm-box">
+    <div class="ci">🗑️</div>
+    <h3 id="confirmTitle">Delete this?</h3>
+    <p id="confirmMsg">This cannot be undone.</p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" onclick="closeConfirm()">Cancel</button>
+      <button class="btn btn-danger" id="confirmOkBtn">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="success-toast" id="toast">✅ <span id="toastMsg"></span></div>
+
+<script type="module">
+// ━━━━━━━━━━━━━━━━ FIREBASE SETUP ━━━━━━━━━━━━━━━━
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+import { getDatabase, ref, set, get, onValue, remove, update } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCpn0wd4hS5UNF2v7OMqjHEsRCKKXCrKrk",
+  authDomain: "sanskar-tuition-classes.firebaseapp.com",
+  databaseURL: "https://sanskar-tuition-classes-default-rtdb.firebaseio.com",
+  projectId: "sanskar-tuition-classes",
+  storageBucket: "sanskar-tuition-classes.firebasestorage.app",
+  messagingSenderId: "1092577136686",
+  appId: "1:1092577136686:web:c8d4790a4e5957df5f0fbf"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// ━━━━━━━━━━━━━━━━ DEFAULT DATA ━━━━━━━━━━━━━━━━
+const DEFAULTS = {
+  admin: { username:'admin', password:'admin123' },
+  classes: {
+    class10:         { label:'Class 10',           desc:'Board prep: Maths, Science, SST & English.',    color:'badge-orange' },
+    class11commerce: { label:'Class 11 Commerce',   desc:'Accountancy, Business Studies, Economics.',     color:'badge-blue'   },
+    cafoundation:    { label:'CA Foundation',        desc:'ICAI: Accounting, Law, Economics & QA.',        color:'badge-green'  }
+  },
+  students: [
+    { username:'student1', name:'Aarav Mehta',   password:'pass123', class:'class10'         },
+    { username:'student2', name:'Diya Patel',    password:'pass123', class:'class11commerce' },
+    { username:'student3', name:'Rohan Sharma',  password:'pass123', class:'cafoundation'    }
+  ],
+  videos: {
+    class10:[
+      {id:1,title:"Real Numbers — Euclid's Division Lemma",desc:"Fundamental Theorem of Arithmetic and step-by-step examples.",videoId:"NybHckSEQBI",subject:"Maths"},
+      {id:2,title:"Quadratic Equations — Introduction",desc:"Standard form and methods including the quadratic formula.",videoId:"ZBalWWHYFQc",subject:"Maths"},
+      {id:3,title:"Light — Reflection & Refraction",desc:"Laws of reflection, mirrors, lenses and glass slabs.",videoId:"gSREX6_IOHU",subject:"Science"},
+      {id:4,title:"Carbon and its Compounds",desc:"Covalent bonds, nomenclature and key chemical reactions.",videoId:"FP4W-bbS3a4",subject:"Science"}
+    ],
+    class11commerce:[
+      {id:1,title:"Introduction to Accountancy",desc:"Objectives and branches of accounting, the accounting equation.",videoId:"wHHesH7OCBU",subject:"Accountancy"},
+      {id:2,title:"Theory Base of Accounting",desc:"GAAP principles, matching concept and revenue recognition.",videoId:"b3OoTdl6kms",subject:"Accountancy"},
+      {id:3,title:"Business Environment",desc:"PEST analysis and economic reforms post-1991.",videoId:"g5lJYJWbqiM",subject:"Business Studies"},
+      {id:4,title:"Demand Analysis in Economics",desc:"Law of demand, demand curve and price elasticity.",videoId:"6_9aXHVhFBg",subject:"Economics"}
+    ],
+    cafoundation:[
+      {id:1,title:"Accounting Fundamentals — ICAI",desc:"Conceptual framework, users of financial statements and standards.",videoId:"GNq6Q3TvhGw",subject:"Accounting"},
+      {id:2,title:"Mercantile Law — Contract Act",desc:"Valid contract elements, offer, acceptance under ICA 1872.",videoId:"BkS6s7cxK9o",subject:"Law"},
+      {id:3,title:"Business Economics — Basic Concepts",desc:"Scarcity, opportunity cost and production possibility curve.",videoId:"jRtO9VBmGEM",subject:"Economics"},
+      {id:4,title:"Quantitative Aptitude — Ratios",desc:"Ratio, proportion, indices and logarithms for CA Foundation.",videoId:"dS-5U37WUMw",subject:"Maths"}
+    ]
+  }
+};
+
+// ━━━━━━━━━━━━━━━━ STATE ━━━━━━━━━━━━━━━━
+let DB = { admin:{username:'',password:''}, classes:{}, students:[], videos:{} };
+let currentUser = null;
+let pendingFn = null;
+let dbLoaded = false;
+
+// ━━━━━━━━━━━━━━━━ LOADING UI ━━━━━━━━━━━━━━━━
+function showLoader(){
+  document.getElementById('appLoader').style.display='flex';
+}
+function hideLoader(){
+  document.getElementById('appLoader').style.display='none';
+}
+
+// ━━━━━━━━━━━━━━━━ FIREBASE READ/WRITE ━━━━━━━━━━━━━━━━
+async function saveDB(){
+  try {
+    await set(ref(db, 'data'), DB);
+  } catch(e) {
+    toast('❌ Save failed: ' + e.message);
+  }
+}
+
+// Listen for real-time changes from Firebase
+function startRealtimeSync(){
+  onValue(ref(db, 'data'), (snapshot) => {
+    const val = snapshot.val();
+    if(val){
+      DB = val;
+      // Ensure arrays exist
+      if(!DB.students) DB.students = [];
+      if(!DB.videos) DB.videos = {};
+      if(!DB.classes) DB.classes = {};
+    }
+    if(!dbLoaded){
+      dbLoaded = true;
+      hideLoader();
+      renderHome();
+    } else {
+      // Live update — re-render whatever is currently shown
+      renderHome();
+      if(currentUser?.role === 'admin') renderAdmin();
+      if(currentUser?.role === 'student') renderDashboard(currentUser);
+    }
+  }, (error) => {
+    hideLoader();
+    toast('❌ Connection error: ' + error.message);
+    // Fallback to defaults if Firebase fails
+    DB = JSON.parse(JSON.stringify(DEFAULTS));
+    renderHome();
+  });
+}
+
+// Init: check if DB exists in Firebase, seed defaults if empty
+async function initDB(){
+  showLoader();
+  try {
+    const snapshot = await get(ref(db, 'data'));
+    if(!snapshot.exists()){
+      // First time — write defaults to Firebase
+      await set(ref(db, 'data'), DEFAULTS);
+    }
+    startRealtimeSync();
+  } catch(e) {
+    hideLoader();
+    // If offline, use defaults locally
+    DB = JSON.parse(JSON.stringify(DEFAULTS));
+    renderHome();
+    toast('⚠️ Offline mode — changes won\'t sync');
+  }
+}
+
+// ━━━━━━━━━━━━━━━━ ROUTING ━━━━━━━━━━━━━━━━
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  window.scrollTo(0,0);
+  if(p==='home') renderHome();
+}
+window.showPage = showPage;
+
+// ━━━━━━━━━━━━━━━━ HOME ━━━━━━━━━━━━━━━━
+function renderHome(){
+  const keys = Object.keys(DB.classes||{});
+  document.getElementById('homeClassesGrid').innerHTML = keys.map(k=>{
+    const c=DB.classes[k], vc=(DB.videos[k]||[]).length;
+    return `<div class="class-card" onclick="showPage('login')">
+      <div class="class-tag">${c.label}</div><h3>${c.label}</h3><p>${c.desc}</p>
+      <div class="class-meta"><span>📹 ${vc} Lecture${vc!==1?'s':''}</span><span>🕐 Self-paced</span></div>
+    </div>`;
+  }).join('');
+}
+
+// ━━━━━━━━━━━━━━━━ AUTH ━━━━━━━━━━━━━━━━
+function switchRole(r){
+  document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(r==='student'?'roleStudent':'roleAdmin').classList.add('active');
+  ['loginUser','loginPass'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('loginError').style.display='none';
+}
+window.switchRole = switchRole;
+
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value.trim();
+  const btn=document.querySelector('.login-btn');
+  document.getElementById('loginError').style.display='none';
+
+  const isAdmin = u===DB.admin.username && p===DB.admin.password;
+  const student = (DB.students||[]).find(x=>x.username===u && x.password===p);
+
+  if(!isAdmin && !student){
+    document.getElementById('loginError').style.display='block';
+    document.getElementById('loginPass').focus();
+    return;
+  }
+
+  btn.textContent='Signing in…'; btn.disabled=true; btn.classList.add('loading');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(isAdmin){
+      currentUser={role:'admin'};
+      updateNav(true,true); renderAdmin(); showPage('admin');
+    } else {
+      currentUser={role:'student',...student};
+      updateNav(true,false); renderDashboard(student); showPage('dashboard');
+    }
+    btn.textContent='Sign In →'; btn.disabled=false; btn.classList.remove('loading');
+  }));
+}
+window.doLogin = doLogin;
+
+function doLogout(){ currentUser=null; updateNav(false,false); showPage('home'); }
+window.doLogout = doLogout;
+
+function updateNav(in_,admin){
+  const n=document.getElementById('navActions');
+  if(!in_) n.innerHTML=`<button class="btn btn-ghost" onclick="showPage('home')">Home</button><button class="btn btn-primary" onclick="showPage('login')">Student Login</button>`;
+  else if(admin) n.innerHTML=`<button class="btn btn-ghost" onclick="showPage('admin')">Admin Panel</button><button class="btn btn-danger" onclick="doLogout()">Logout</button>`;
+  else n.innerHTML=`<button class="btn btn-ghost" onclick="showPage('dashboard')">Dashboard</button><button class="btn btn-danger" onclick="doLogout()">Logout</button>`;
+}
+
+// ━━━━━━━━━━━━━━━━ DASHBOARD ━━━━━━━━━━━━━━━━
+function renderDashboard(s){
+  const h=new Date().getHours();
+  const g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  const lbl=DB.classes[s.class]?.label||s.class;
+  document.getElementById('dashGreet').textContent=`${g}, ${s.name.split(' ')[0]}! 👋`;
+  document.getElementById('dashSub').textContent=`Welcome back to ${lbl} — your lectures await.`;
+  document.getElementById('dashClass').textContent=lbl;
+  const vids=DB.videos[s.class]||[];
+  document.getElementById('dashStats').innerHTML=`
+    <div class="dash-stat-card"><div class="ds-val">${vids.length}</div><div class="ds-label">Total Lectures</div></div>
+    <div class="dash-stat-card"><div class="ds-val">${lbl}</div><div class="ds-label">Your Class</div></div>
+    <div class="dash-stat-card"><div class="ds-val">HD</div><div class="ds-label">Video Quality</div></div>`;
+  const subjects=['All',...new Set(vids.map(v=>v.subject||'General'))];
+  document.getElementById('subjectTabs').innerHTML=subjects.map(sub=>
+    `<button class="subj-tab${sub==='All'?' active':''}" onclick="filterBySubject('${esc(sub)}')">${sub}</button>`
+  ).join('');
+  renderLectureCards(vids,'All');
+}
+
+function filterBySubject(sub){
+  document.querySelectorAll('.subj-tab').forEach(t=>t.classList.toggle('active', t.textContent===sub));
+  const vids=DB.videos[currentUser.class]||[];
+  document.getElementById('lecturesTitle').textContent=sub==='All'?'📖 All Lectures':`📖 ${sub} Lectures`;
+  renderLectureCards(vids,sub);
+}
+window.filterBySubject = filterBySubject;
+
+function renderLectureCards(vids,sub){
+  const filtered=sub==='All'?vids:vids.filter(v=>(v.subject||'General')===sub);
+  document.getElementById('lecturesGrid').innerHTML=filtered.length?filtered.map((v,i)=>`
+    <div class="lecture-card" onclick="window.open('https://www.youtube.com/watch?v=${v.videoId}','_blank')" style="cursor:pointer;">
+      <div class="video-thumb">
+        <img src="https://img.youtube.com/vi/${v.videoId}/hqdefault.jpg" alt="${v.title}"/>
+        <div class="video-overlay"><div class="play-btn">▶</div></div>
+        <div class="lec-num">Lec ${String(i+1).padStart(2,'0')}</div>
+        ${v.subject?`<div style="position:absolute;top:12px;right:12px;background:rgba(15,14,23,0.75);color:#fff;font-size:0.65rem;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:0.04em;text-transform:uppercase;">${v.subject}</div>`:''}
+      </div>
+      <div class="lec-body"><h4>${v.title}</h4><p>${v.desc}</p>
+        <button class="lec-watch" onclick="event.stopPropagation();window.open('https://www.youtube.com/watch?v=${v.videoId}','_blank')">▶ Watch on YouTube</button>
+      </div>
+    </div>`).join(''):`<div style="color:var(--muted);padding:20px;font-size:0.9rem;">No lectures in this subject yet.</div>`;
+}
+
+// ━━━━━━━━━━━━━━━━ CONFIRM ━━━━━━━━━━━━━━━━
+function openConfirm(title,msg,fn){
+  document.getElementById('confirmTitle').textContent=title;
+  document.getElementById('confirmMsg').textContent=msg;
+  pendingFn=fn;
+  document.getElementById('confirmModal').classList.add('open');
+}
+function closeConfirm(){ document.getElementById('confirmModal').classList.remove('open'); pendingFn=null; }
+window.closeConfirm = closeConfirm;
+document.getElementById('confirmOkBtn').onclick=function(){ if(pendingFn)pendingFn(); closeConfirm(); };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeConfirm(); });
+
+// ━━━━━━━━━━━━━━━━ ADMIN ━━━━━━━━━━━━━━━━
+function renderAdmin(){ renderStudents(); renderVideos(); renderClasses(); fillDropdowns(); renderSettings(); }
+
+function switchTab(e,tab){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.admin-tab-content').forEach(c=>c.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+}
+window.switchTab = switchTab;
+
+function renderStudents(){
+  const search=(document.getElementById('stuSearch')?.value||'').toLowerCase();
+  const classF=document.getElementById('stuClassFilter')?.value||'';
+  const list=(DB.students||[]).filter(s=>{
+    return (!search||(s.username.toLowerCase().includes(search)||s.name.toLowerCase().includes(search)))
+        && (!classF||s.class===classF);
+  });
+  const countEl=document.getElementById('stuCount');
+  if(countEl) countEl.textContent=`Showing ${list.length} of ${(DB.students||[]).length} student${(DB.students||[]).length!==1?'s':''}`;
+  document.getElementById('studentsBody').innerHTML=list.length?list.map(s=>{
+    const i=(DB.students||[]).indexOf(s);
+    const lbl=DB.classes[s.class]?.label||s.class;
+    const col=DB.classes[s.class]?.color||'badge-orange';
+    return `<tr>
+      <td><code style="background:var(--cream);padding:2px 6px;border-radius:4px;">${s.username}</code></td>
+      <td><strong>${s.name}</strong></td>
+      <td><span class="badge ${col}">${lbl}</span></td>
+      <td style="color:var(--muted);">${s.password}</td>
+      <td><button class="btn btn-sm btn-del" onclick="deleteStudent(${i})">🗑 Delete</button></td>
+    </tr>`;
+  }).join(''):`<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:24px;">No students match your filter.</td></tr>`;
+}
+window.renderStudents = renderStudents;
+
+function renderVideos(){
+  const search=(document.getElementById('vidSearch')?.value||'').toLowerCase();
+  const classF=document.getElementById('vidClassFilter')?.value||'';
+  const subjectF=document.getElementById('vidSubjectFilter')?.value||'';
+  const subjectSel=document.getElementById('vidSubjectFilter');
+  if(subjectSel){
+    const currentSub=subjectSel.value;
+    const subjects=new Set();
+    for(const k in DB.videos){ if(!classF||k===classF)(DB.videos[k]||[]).forEach(v=>subjects.add(v.subject||'General')); }
+    subjectSel.innerHTML='<option value="">All Subjects</option>'+[...subjects].sort().map(s=>`<option value="${s}"${s===currentSub?' selected':''}>${s}</option>`).join('');
+  }
+  let rows='',cnt=0,total=0;
+  for(const k in DB.videos){
+    const col=DB.classes[k]?.color||'badge-orange';
+    const lbl=DB.classes[k]?.label||k;
+    (DB.videos[k]||[]).forEach((v,i)=>{
+      total++;
+      if((!classF||k===classF)&&(!subjectF||(v.subject||'General')===subjectF)&&(!search||v.title.toLowerCase().includes(search)||v.desc.toLowerCase().includes(search))){
+        cnt++;
+        rows+=`<tr>
+          <td>${cnt}</td><td><strong>${v.title}</strong></td>
+          <td><span class="badge ${col}">${lbl}</span></td>
+          <td><span class="badge badge-blue">${v.subject||'General'}</span></td>
+          <td style="color:var(--muted);font-size:0.8rem;">${v.desc.substring(0,65)}…</td>
+          <td><button class="btn btn-sm btn-del" onclick="deleteVideo('${k}',${i})">🗑 Delete</button></td>
+        </tr>`;
+      }
+    });
+  }
+  const countEl=document.getElementById('vidCount');
+  if(countEl) countEl.textContent=`Showing ${cnt} of ${total} lecture${total!==1?'s':''}`;
+  document.getElementById('videosBody').innerHTML=rows||`<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:24px;">No lectures match your filter.</td></tr>`;
+}
+window.renderVideos = renderVideos;
+
+function renderClasses(){
+  const search=(document.getElementById('clsSearch')?.value||'').toLowerCase();
+  const keys=Object.keys(DB.classes||{});
+  const filtered=keys.filter(k=>!search||(DB.classes[k].label.toLowerCase().includes(search)||DB.classes[k].desc.toLowerCase().includes(search)||k.toLowerCase().includes(search)));
+  const countEl=document.getElementById('clsCount');
+  if(countEl) countEl.textContent=`Showing ${filtered.length} of ${keys.length} class${keys.length!==1?'es':''}`;
+  document.getElementById('classesBody').innerHTML=filtered.length?filtered.map(k=>{
+    const c=DB.classes[k];
+    const sc=(DB.students||[]).filter(s=>s.class===k).length;
+    const vc=(DB.videos[k]||[]).length;
+    return `<tr>
+      <td><code style="background:var(--cream);padding:2px 6px;border-radius:4px;">${k}</code></td>
+      <td><strong>${c.label}</strong></td>
+      <td style="color:var(--muted);font-size:0.82rem;">${c.desc}</td>
+      <td><span class="badge badge-blue">${sc}</span></td>
+      <td><span class="badge badge-green">${vc}</span></td>
+      <td><button class="btn btn-sm btn-del" onclick="deleteClass('${k}')">🗑 Delete</button></td>
+    </tr>`;
+  }).join(''):`<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:24px;">No classes match your filter.</td></tr>`;
+}
+window.renderClasses = renderClasses;
+
+function resetStuFilter(){ document.getElementById('stuSearch').value=''; document.getElementById('stuClassFilter').value=''; renderStudents(); }
+function resetVidFilter(){ document.getElementById('vidSearch').value=''; document.getElementById('vidClassFilter').value=''; document.getElementById('vidSubjectFilter').value=''; renderVideos(); }
+function resetClsFilter(){ document.getElementById('clsSearch').value=''; renderClasses(); }
+window.resetStuFilter=resetStuFilter; window.resetVidFilter=resetVidFilter; window.resetClsFilter=resetClsFilter;
+
+function fillDropdowns(){
+  const classOpts=Object.keys(DB.classes||{}).map(k=>`<option value="${k}">${DB.classes[k].label}</option>`).join('');
+  const fb='<option disabled>No classes — add one first</option>';
+  document.getElementById('newClass').innerHTML=classOpts||fb;
+  document.getElementById('newVidClass').innerHTML=classOpts||fb;
+  const stuCF=document.getElementById('stuClassFilter');
+  const stuCFVal=stuCF?.value||'';
+  if(stuCF) stuCF.innerHTML='<option value="">All Classes</option>'+Object.keys(DB.classes||{}).map(k=>`<option value="${k}"${k===stuCFVal?' selected':''}>${DB.classes[k].label}</option>`).join('');
+  const vidCF=document.getElementById('vidClassFilter');
+  const vidCFVal=vidCF?.value||'';
+  if(vidCF) vidCF.innerHTML='<option value="">All Classes</option>'+Object.keys(DB.classes||{}).map(k=>`<option value="${k}"${k===vidCFVal?' selected':''}>${DB.classes[k].label}</option>`).join('');
+}
+
+function renderSettings(){
+  document.getElementById('currentCreds').innerHTML=`Current admin username: <strong>${DB.admin.username}</strong>`;
+}
+
+// ━━━━━━━━━━━━━━━━ ACTIONS ━━━━━━━━━━━━━━━━
+async function addStudent(){
+  const u=document.getElementById('newUser').value.trim();
+  const n=document.getElementById('newName').value.trim();
+  const p=document.getElementById('newPass').value.trim();
+  const c=document.getElementById('newClass').value;
+  if(!u||!n||!p){toast('⚠️ Please fill all fields');return;}
+  if((DB.students||[]).find(s=>s.username===u)){toast('⚠️ Username already exists');return;}
+  if(!DB.students) DB.students=[];
+  DB.students.push({username:u,name:n,password:p,class:c});
+  await saveDB();
+  ['newUser','newName','newPass'].forEach(id=>document.getElementById(id).value='');
+  toast('✅ Student added!');
+}
+window.addStudent = addStudent;
+
+async function deleteStudent(i){
+  openConfirm(`Delete "${DB.students[i].name}"?`,`Student "${DB.students[i].username}" will be permanently removed.`,async ()=>{
+    DB.students.splice(i,1);
+    await saveDB();
+    toast('🗑 Student deleted.');
+  });
+}
+window.deleteStudent = deleteStudent;
+
+async function addVideo(){
+  const t=document.getElementById('newVidTitle').value.trim();
+  const c=document.getElementById('newVidClass').value;
+  const u=document.getElementById('newVidUrl').value.trim();
+  const d=document.getElementById('newVidDesc').value.trim();
+  const sub=document.getElementById('newVidSubject').value.trim();
+  if(!t||!u||!d){toast('⚠️ Please fill all fields');return;}
+  let vid=u;
+  const m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&?/\s]+)/);
+  if(m)vid=m[1];
+  if(!DB.videos[c])DB.videos[c]=[];
+  const nid=DB.videos[c].length?Math.max(...DB.videos[c].map(v=>v.id))+1:1;
+  DB.videos[c].push({id:nid,title:t,desc:d,videoId:vid,subject:sub||'General'});
+  await saveDB();
+  ['newVidTitle','newVidUrl','newVidDesc','newVidSubject'].forEach(id=>document.getElementById(id).value='');
+  toast('✅ Lecture added!');
+}
+window.addVideo = addVideo;
+
+async function deleteVideo(cls,i){
+  const v=DB.videos[cls][i];
+  openConfirm(`Delete "${v.title}"?`,'This lecture will be permanently removed.',async ()=>{
+    DB.videos[cls].splice(i,1);
+    await saveDB();
+    toast('🗑 Lecture deleted.');
+  });
+}
+window.deleteVideo = deleteVideo;
+
+async function addClass(){
+  let id=document.getElementById('newClassId').value.trim().replace(/\s+/g,'').toLowerCase();
+  const lbl=document.getElementById('newClassName').value.trim();
+  const desc=document.getElementById('newClassDesc').value.trim();
+  const color=document.getElementById('newClassColor').value;
+  if(!id||!lbl||!desc){toast('⚠️ Please fill all fields');return;}
+  if(DB.classes[id]){toast('⚠️ Class ID already exists');return;}
+  DB.classes[id]={label:lbl,desc,color};
+  if(!DB.videos[id])DB.videos[id]=[];
+  await saveDB();
+  ['newClassId','newClassName','newClassDesc'].forEach(id2=>document.getElementById(id2).value='');
+  toast('✅ Class added!');
+}
+window.addClass = addClass;
+
+async function deleteClass(k){
+  const sc=(DB.students||[]).filter(s=>s.class===k).length;
+  const vc=(DB.videos[k]||[]).length;
+  openConfirm(`Delete class "${DB.classes[k].label}"?`,`This removes ${vc} video(s). ${sc} student(s) assigned here will lose access.`,async ()=>{
+    delete DB.classes[k]; delete DB.videos[k];
+    await saveDB();
+    toast('🗑 Class deleted.');
+  });
+}
+window.deleteClass = deleteClass;
+
+async function saveCredentials(){
+  const errEl=document.getElementById('settingsError');
+  errEl.style.display='none';
+  const cur=document.getElementById('curAdminPass').value.trim();
+  const nu=document.getElementById('newAdminUser').value.trim();
+  const np=document.getElementById('newAdminPass').value.trim();
+  const cp=document.getElementById('confirmAdminPass').value.trim();
+  if(!cur){showSettingsErr('Please enter your current password.');return;}
+  if(cur!==DB.admin.password){showSettingsErr('Current password is incorrect.');return;}
+  if(!nu&&!np){showSettingsErr('Enter a new username or password to update.');return;}
+  if(np&&np!==cp){showSettingsErr('New passwords do not match.');return;}
+  if(np&&np.length<4){showSettingsErr('New password must be at least 4 characters.');return;}
+  if(nu) DB.admin.username=nu;
+  if(np) DB.admin.password=np;
+  await saveDB();
+  toast('✅ Credentials updated! Logging out…');
+  ['curAdminPass','newAdminUser','newAdminPass','confirmAdminPass'].forEach(id=>document.getElementById(id).value='');
+  setTimeout(()=>doLogout(),1800);
+}
+window.saveCredentials = saveCredentials;
+
+function showSettingsErr(m){ const e=document.getElementById('settingsError'); e.textContent='❌ '+m; e.style.display='block'; }
+
+// ━━━━━━━━━━━━━━━━ UTILS ━━━━━━━━━━━━━━━━
+function esc(s){ return (s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+function toast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ━━━━━━━━━━━━━━━━ INIT ━━━━━━━━━━━━━━━━
+initDB();
+</script>
+</body>
+</html>
